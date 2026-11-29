@@ -7,25 +7,24 @@
 
 **Theme:**
 
-TODO: Name and briefly describe your game's theme.
+Operation Family Vacation
 
 **Storyline:**
 
-TODO: In one short paragraph, explain the setting, the player's goal, the items
-the player must gather, and the threat created by the villain.
+This game is inspired by the chaos of getting a busy family of 5 out the door for a much needed vacation. The family is getting ready to leave for their much anticipated vacation, but important travel essentials remain unpacked, and are scattered throughout the house. To make matters worse, the villan, known as the "Time Thief" is threatening to make the family miss their flights. The player must navigate throughout the home and collect six essential items before entering the Garage where the time thief is waiting. If the player encounters the time thief before collecting all 6 items, the family misses their flight and the game is lost.  If the family collects all 6 items before encountering the time thief, the time thief is defeated and the family can leave for their long awaited vacation. 
 
 ## Rooms
 
 Project One requires a minimum of eight rooms.
 
-1. TODO: Start room
-2. TODO: Room
-3. TODO: Room
-4. TODO: Room
-5. TODO: Room
-6. TODO: Room
-7. TODO: Room
-8. TODO: Villain room
+1. Starting room: Living Room
+2. Office
+3. Kitchen
+4. Laundry Room
+5. Bathroom
+6. Pantry
+7. Master Bedroom
+8. Villan Room: Garage
 
 Add more rooms if your design needs them.
 
@@ -34,12 +33,12 @@ Add more rooms if your design needs them.
 With the minimum eight-room design, Project One requires at least six items.
 Every room except the start room and villain room must contain one item.
 
-1. TODO: Item
-2. TODO: Item
-3. TODO: Item
-4. TODO: Item
-5. TODO: Item
-6. TODO: Item
+1. Office: Passports
+2. Kitchen: Allergy Meds
+3. Laundry Room: Bathing Suits
+4. Bathroom: Toothbrushes
+5. Pantry: Snacks
+6. Master Bedroom: Luggage
 
 If you add rooms beyond the minimum, add an item for every additional room
 except the start room and villain room.
