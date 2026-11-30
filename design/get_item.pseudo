@@ -8,23 +8,47 @@
 # keywords such as INPUT, OUTPUT, IF, ELSE, SET, ADD, or similar terms.
 
 START get_item
-
     # TODO 1: Identify the information the get-item process needs.
-    # Consider the current room, item in that room, and player's inventory.
+    # User current_room, room_item and inventory from main game.
+    
+    DISPLAY "You are currently in", current_room
 
-    # TODO 2: Prompt for and receive the player's get-item command.
+    IF current_room contains and item
+        DISPLAY "You see". room_item
+    ELSE
+        DISPLAY "There are no items in this room."
+    END IF
+
+    # TODO 2: Prompt for the item to collect.
+
+    DISPLAY "Enter the name of the item you want to collect.
+    INPUT item
 
     # TODO 3: Validate whether the requested item is available in the current
-    # room. Show the decision clearly.
+    # room. Show the decision clearly
 
-    # TODO 4: Describe what happens when the item request is valid.
-    # Include the inventory update and player output.
+    IF current_room contains an item AND item == room_item
 
-    # TODO 5: Describe what happens when the item request is invalid.
-    # Include the output the player should receive.
+        # TODO 4: Describe what happens when the item request is valid.
+        # Include the inventory update and player output.
+        ADD item to inventory
+        REMOVE item from current_room
+        DISPLAY "You have collected", item
+        DISPLAY "So far you have collected", inventory
+
+    ELSE
+
+        # TODO 5: Describe what happens when the item request is invalid.
+        # Include the output the player should receive.
+        DISPLAY "That item is not available in this room."
+        DISPLAY "So far, you have collected", inventory
+
+    END IF
 
     # TODO 6: Show how the process returns to or continues the larger gameplay
     # loop after the command is handled.
+
+    RETURN to main gameplay loop
 
 END get_item
 
