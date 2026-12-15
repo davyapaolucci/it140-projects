@@ -17,14 +17,16 @@ def show_instructions():
 
 def show_status(current_room, inventory, rooms):
     """Display the player's current room, invenory and available item."""
-    print("\nYou are in the", current_room)
-    print("Inventory:", inventory)
-    print("You have collected:", len(inventory), "of 6")
+    print("\nYou are currently in", current_room)
+    print("So far, you have collected", inventory)
+    print("Items collected:", len(inventory), "of 6")
 
     # Display an item if one is available in the current room.
     if "item" in rooms[current_room]:
         print("You see:", rooms[current_room]["item"])
-
+	else:
+		print("There are no items in this room."
+			
     print("--------------------------------------------------")
 
 def main():
@@ -91,15 +93,20 @@ while current_room != "Garage":
     show_status(current_room, inventory, rooms)
 
     ### Accept the players command. ###
-    command = input("Enter your move: ").strip().lower()
+    command = input("Enter the direction you want to move or the item you want to collect: ").strip().lower()
 
     ### Handle commands to move between rooms. ###
     if command.startswith("go "):
         direction = command[3:]
 
         ### Validate the direction entered. ###
-        if direction not in valid_directions:
-            print("Invalid direction. Please try again.")
+        if direction in valid_directions and direction in rooms[current_room]:
+			current_room = rooms
+			[current_room][direction]
+			print("You have entered", current_room)
+		else:
+            print("You cannot move in that direction.")
+			print("You are still in", current_room)
 
         ### Check whether movement is available.
         elif direction in rooms[current_room]:
@@ -116,8 +123,8 @@ while current_room != "Garage":
         ### Check whether item has already been collected. ###
         if item.title() in inventory:
             print("You have already collected this item.")
+			print("So far, you have collected", inventory)
 
-        ### Check whether the current room contains an item. ###
         elif "item" in rooms[current_room]: 
             room_item = rooms[current_room]["item"]
 
@@ -128,7 +135,7 @@ while current_room != "Garage":
                 ### Remove the item to prevent duplicate collection. ###
                 del rooms[current_room]["item"]
 
-		print(room_item, "has been added to your inventory".)
+				print("You have collected", room_item)
                 print("So far, you have collected", inventory)
 
                 ### Notify player when all items have been collected. ###
@@ -137,9 +144,11 @@ while current_room != "Garage":
                     print("Head to the Garage to defeat the Time Thief!")
 
             else:
-                print("That item is not in this room.")
+                print("That item is not available in this room.")
+				print("So far, you have collected", inventory)
         else:
-            print("There are no items to collect in this room.")
+            print("That item is not available in this room.")
+			print("So far, you have collected", inventory)
     ### Handle invalid commands. ###
     else:
         print("Invalid command. Please try again.")
@@ -148,13 +157,12 @@ while current_room != "Garage":
     ### Determine whether the player has won or lost the game. ###
     print("\nYou have encoutered the Time Thief!")
     if len(inventory) == required items:
-        print("Congratulations! You have defeated the Time Thief!")
-        print("Your family is ready to leave for vacation!")
+        print("Congratulations! Your family is ready for vacation. You won!")
     else:
-        print("GAME OVER!")
-        print("You did not collect all the travel essentials.")
-        print("Your family missed their flight!")
-    print("Thanks for playing Operation: Family Vacation!")
+		print("Oh no! You did not collect all of your vacation essentials. You lose!")
+        
+	print("Thanks for playing Operation: Family Vacation!")
+	print("GAME OVER!")
 
 ### Start the game. ###
 if __name__ == "__main__":
